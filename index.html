@@ -11,13 +11,13 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Timer">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icona-firstfit-180.png">
+<link rel="icon" href="icona-firstfit-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--appH:100vh;--vh:1vh;--fixB:0px;color-scheme:light dark;--bg:light-dark(#f7f9f6,#121614);--card:light-dark(#eaf0e8,#1e2421);--line:light-dark(#dbe3d8,#2c3430);--ink:light-dark(#232323,#eef2ee);--mute:light-dark(#5d6964,#9fb0a8);--hot:#1e9ea4;--prep:#d7da45;--work:#8ec337;--rest:#33b2b9;--crest:#232323;--cool:#8ec7e2;--done:#232323;--rprep:#d7da45;--rwork:linear-gradient(165deg,#64a524 0%,#2f8a45 100%);--rrest:linear-gradient(165deg,#1d9aa1 0%,#12707b 100%);--rcrest:linear-gradient(165deg,#2c3430 0%,#171b19 100%);--rcool:linear-gradient(165deg,#3d8fba 0%,#286c96 100%);--rdone:linear-gradient(165deg,#2c3430 0%,#171b19 100%);--sandink:#3b2418;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
+:root{--vh:1vh;color-scheme:light dark;--bg:light-dark(#f7f9f6,#121614);--card:light-dark(#eaf0e8,#1e2421);--line:light-dark(#dbe3d8,#2c3430);--ink:light-dark(#232323,#eef2ee);--mute:light-dark(#5d6964,#9fb0a8);--hot:#1e9ea4;--prep:#d7da45;--work:#8ec337;--rest:#33b2b9;--crest:#232323;--cool:#8ec7e2;--done:#232323;--rprep:linear-gradient(165deg,#d7da45 35%,#8ec337 100%);--rwork:linear-gradient(165deg,#8ec337 35%,#5eb97c 100%);--rrest:linear-gradient(165deg,#33b2b9 35%,#5eb97c 100%);--rcrest:#232323;--rcool:linear-gradient(165deg,#8ec7e2 35%,#33b2b9 100%);--rdone:#232323;--safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
@@ -46,7 +46,10 @@ input{font:inherit;font-size:16px}
 .wrap{max-width:640px;margin:0 auto;padding:0 16px}
 .view{display:none}.view.on{display:block}
 html,body{overscroll-behavior:none}
-#home,#settings,#edit{position:fixed;top:0;left:0;right:0;height:var(--appH);overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;background:var(--bg)}
+@supports (height:1dvh){:root{--vh:1dvh}}
+/* iOS 26 home-screen apps: the viewport stays one status bar short (and fixed content is cut there) unless the page is as tall as the screen. WebKit bug 301108 */
+@media (display-mode:standalone){html{min-height:min(100lvh,calc(100% + env(safe-area-inset-top,0px)))}}
+#home,#settings,#edit{position:fixed;top:0;left:0;right:0;bottom:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:none;background:var(--bg)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -108,7 +111,7 @@ html,body{overscroll-behavior:none}
 </style>
 <!-- MAIN: last timer, ready to start -->
 <style>
-#main{background:linear-gradient(160deg,#8ec337 0%,#5eb97c 45%,#33b2b9 100%);color:#fff;position:fixed;top:0;left:0;right:0;height:var(--appH);overflow:hidden;padding:calc(var(--safe-t) + 10px) 0 calc(var(--safe-b) + 70px)}
+#main{background:linear-gradient(160deg,#8ec337 0%,#5eb97c 45%,#33b2b9 100%);color:#fff;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;padding:calc(var(--safe-t) + 26px) 0 calc(var(--safe-b) + 70px)}
 #main.on{display:flex;flex-direction:column}
 #main .wrap{width:100%;flex:1;display:flex;flex-direction:column}
 .mtop{font-size:15px;opacity:.85;text-align:center}
@@ -217,7 +220,7 @@ html,body{overscroll-behavior:none}
 
 <!-- TAB BAR -->
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:var(--fixB);z-index:10;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px max(var(--safe-b),8px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px max(var(--safe-b),8px)}
 .tabs[hidden]{display:none}
 .tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--mute);font-size:12px;font-weight:600;border-radius:12px}
 .tabs button svg{width:26px;height:26px}
@@ -280,7 +283,9 @@ html,body{overscroll-behavior:none}
 
 <!-- RUN -->
 <style>
-#run{--fg:#fff;--ph:var(--work);position:fixed;top:0;left:0;right:0;height:var(--appH);color:var(--fg);background:var(--ph);transition:background .35s;padding:calc(var(--safe-t) + 6px) 16px calc(var(--safe-b) + 48px);flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+#run{--fg:#fff;--ph:var(--work);position:fixed;top:0;left:0;right:0;bottom:0;color:var(--fg);background:var(--ph);transition:background .35s;padding:calc(var(--safe-t) + 6px) 16px calc(var(--safe-b) + 48px);flex-direction:column;align-items:center;user-select:none;-webkit-user-select:none}
+#run{--tile:#232323;--ring:var(--phc)}
+#run.dark{--tile:rgba(255,255,255,.14);--ring:#fff}
 #run.on{display:flex}
 .rtop{display:flex;justify-content:space-between;align-items:center;width:100%;max-width:640px}
 .rtop button{width:48px;height:48px;border-radius:50%;background:rgba(0,0,0,.16);display:grid;place-items:center}
@@ -289,13 +294,14 @@ html,body{overscroll-behavior:none}
 .ringw{position:relative;width:min(78vw,37vh,420px);aspect-ratio:1;margin:1.8vh 0;flex:none}
 .ringw svg{width:100%;height:100%;transform:rotate(-90deg)}
 .ringw circle{fill:none;stroke-width:7}
-.ringw .bg{stroke:currentColor;opacity:.25}
-.ringw .fg{stroke:currentColor;stroke-linecap:round}
-.count{position:absolute;inset:0;display:grid;place-items:center;font:700 min(24vw,12vh,150px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.ringw .disc{fill:#232323}
+.ringw .bg{stroke:#fff;opacity:.18}
+.ringw .fg{stroke:var(--ring);stroke-linecap:round}
+.count{position:absolute;inset:0;color:#fff;display:grid;place-items:center;font:700 min(24vw,12vh,150px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
 .meta{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
-.meta div{background:rgba(0,0,0,.2);border-radius:14px;padding:8px 14px;text-align:center;font-size:13px}
+.meta div{background:var(--tile);color:#fff;border-radius:14px;padding:8px 14px;text-align:center;font-size:13px}
 .meta button{background:var(--fg);color:var(--phc);border-radius:14px;padding:8px 16px;text-align:center;font-size:13px;min-height:48px}
-.meta button.cntm{background:rgba(0,0,0,.16);color:var(--fg);font:600 18px Outfit,sans-serif;padding:8px 14px}
+.meta button.cntm{background:var(--tile);color:#fff;font:600 18px Outfit,sans-serif;padding:8px 14px}
 .adj{display:flex;gap:12px;margin-top:8px}
 .adj button{min-height:40px;padding:0 16px;border-radius:20px;background:rgba(0,0,0,.16);font-weight:600;font-size:15px}
 .meta b{display:block;font:700 22px Outfit,sans-serif}
@@ -327,7 +333,6 @@ html,body{overscroll-behavior:none}
 .donebox .num{font-size:64px;font-weight:800;display:block;line-height:1}
 .donebox button{margin-top:28px;height:60px;padding:0 36px;border-radius:20px;background:#fff;color:#232323;font:600 20px Outfit,sans-serif}
 </style>
-<div id="probe" aria-hidden="true" style="position:fixed;left:0;bottom:0;width:0;height:0;pointer-events:none"></div>
 <div id="toast" role="status" aria-live="polite"></div>
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="stitle">
   <form class="sbox" id="sform">
@@ -345,7 +350,7 @@ html,body{overscroll-behavior:none}
   </div>
   <div class="phase" id="rphase">Lavoro</div>
   <div class="ringw">
-    <svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="rring" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg>
+    <svg viewBox="0 0 100 100"><circle class="disc" cx="50" cy="50" r="50"/><circle class="bg" cx="50" cy="50" r="45"/><circle class="fg" id="rring" cx="50" cy="50" r="45" stroke-dasharray="282.74" stroke-dashoffset="0"/></svg>
     <div class="count" id="rcount">0</div>
   </div>
   <div class="meta">
@@ -378,8 +383,8 @@ const ICON={
   check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
   off:'<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>'
 };
-const PH={prep:['Preparati','--prep','#232323'],work:['Lavoro','--work','#fff'],rest:['Recupero','--rest','#fff'],crest:['Pausa ciclo','--crest','#fff'],cool:['Defaticamento','--cool','#fff']};
-const PHC={prep:'#d7da45',work:'#3f9443',rest:'#16808a',crest:'#232323',cool:'#327dab'};
+const PH={prep:['Preparati','--prep','#232323'],work:['Lavoro','--work','#232323'],rest:['Recupero','--rest','#232323'],crest:['Pausa ciclo','--crest','#fff'],cool:['Defaticamento','--cool','#232323']};
+const PHC={prep:'#d7da45',work:'#8ec337',rest:'#33b2b9',crest:'#232323',cool:'#8ec7e2'};
 const FIELDS=[
   {k:'prep',l:'Preparazione',t:'time',c:'--prep',m:'int emom amrap fortime'},
   {k:'work',l:'Lavoro',t:'time',c:'--work',m:'int',min:5},
@@ -575,9 +580,9 @@ function show(id){
   if(id==='main')renderMain();
 }
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(b.dataset.tab)});
-const HEX={'--prep':'#d7da45','--work':'#64a524','--rest':'#1d9aa1','--crest':'#2c3430','--cool':'#3d8fba','--done':'#2c3430'};
+const HEX={'--prep':'#d7da45','--work':'#8ec337','--rest':'#33b2b9','--crest':'#232323','--cool':'#8ec7e2','--done':'#232323'};
 const themeMeta=document.querySelector('meta[name=theme-color]');
-function page(v){const c=v?HEX[v]:'';document.documentElement.style.background=c;document.body.style.background=c;themeMeta?.setAttribute('content',c||'#b8502e')}
+function page(v){const c=v?HEX[v]:'';document.documentElement.style.background=c;document.body.style.background=c;themeMeta?.setAttribute('content',c||'#5eb97c')}
 let editFromMain=false;
 function openEdit(w,fromMain){
   editFromMain=!!fromMain;
@@ -814,7 +819,7 @@ function begin(t0,live){
   const ph=R.P[R.i];
   R.end=t0+ph.d*1000;R.last=null;R.fresh=true;queueMicrotask(persist);
   const [lab,col,fg]=PH[ph.t];
-  $('run').style.setProperty('--ph',`var(--r${ph.t})`);$('run').style.setProperty('--phc',PHC[ph.t]);$('run').style.setProperty('--fg',fg);page(col);
+  $('run').style.setProperty('--ph',`var(--r${ph.t})`);$('run').style.setProperty('--phc',PHC[ph.t]);$('run').classList.toggle('dark',ph.t==='crest');$('run').style.setProperty('--fg',fg);page(col);
   const name=ph.t==='work'&&ph.n?ph.n:lab;
   $('rphase').textContent=name;$('rphase').classList.toggle('long',name.length>11);
   if(ph.x)$('rex').textContent=`${ph.x}/${ph.xn}`;
@@ -939,20 +944,6 @@ $('rclose').onclick=()=>{if(R)finish(true);else show('main')};
 $('rok').onclick=()=>{$('run').classList.remove('done');show('main')};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&R){wake();try{ac?.resume()}catch(e){}tick()}});
 addEventListener('keydown',e=>{if(!$('run').classList.contains('on'))return;if(e.key===' '){e.preventDefault();pp()}if(e.key==='ArrowRight')jump(1);if(e.key==='ArrowLeft')jump(-1);if(e.key==='Escape')$('rclose').click()});
-
-// ---- fit the real screen (iPhone home-screen apps report a viewport shorter than the screen) ----
-function fitScreen(){
-  let H=innerHeight;
-  if(navigator.standalone===true){
-    const land=innerWidth>innerHeight,full=land?Math.min(screen.width,screen.height):Math.max(screen.width,screen.height);
-    if(full>H&&full-H<160)H=full;
-  }
-  const pb=$('probe').getBoundingClientRect().bottom||innerHeight;
-  const st=document.documentElement.style;
-  st.setProperty('--appH',H+'px');st.setProperty('--vh',(H/100)+'px');st.setProperty('--fixB',Math.min(0,pb-H)+'px');
-}
-fitScreen();addEventListener('resize',fitScreen);addEventListener('orientationchange',()=>setTimeout(fitScreen,350));
-setTimeout(fitScreen,500);
 
 // ---- install hint & offline ----
 let standalone=false;
