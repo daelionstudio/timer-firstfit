@@ -114,18 +114,21 @@ html,body{overscroll-behavior:none}
 <style>
 #main{background:linear-gradient(160deg,#8ec337 0%,#5eb97c 45%,#33b2b9 100%);color:#fff;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;padding:calc(var(--safe-t) + 26px) 0 calc(max(var(--safe-b),14px) + 54px)}
 #main.on{display:flex;flex-direction:column}
-#main .wrap{width:100%;flex:1;display:flex;flex-direction:column}
+#main .wrap{width:100%;flex:1;min-height:0;display:flex;flex-direction:column}
 .mtop{font-size:15px;opacity:.85;text-align:center}
-.mcard{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0}
+.mcard>*{flex:none}
+.mcard{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px 0}
 #mname{font-size:clamp(32px,10vw,52px);overflow-wrap:anywhere}
 #msum{margin:6px 0 0;opacity:.9;font-size:15px}
-.mring{position:relative;width:min(64vw,calc(var(--vh)*34),320px);aspect-ratio:1;margin:calc(var(--vh)*3.5) 0 calc(var(--vh)*3)}
+/* the ring gives way first when a workout has many chips or a long name */
+.mcard .mring{flex:0 1 auto;min-height:92px;container-type:size}
+.mring{position:relative;height:min(64vw,calc(var(--vh)*34),320px);aspect-ratio:1;margin:calc(var(--vh)*3.5) 0 calc(var(--vh)*3)}
 .mring svg{width:100%;height:100%}
 .mring circle{fill:none;stroke:#fff;stroke-width:6}
 .mring .bg{opacity:.22}
 .mtot{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
-.mtot b{font:600 min(15vw,calc(var(--vh)*8.5),76px)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
-.mtot span{font-size:14px;opacity:.85}
+.mtot b{font:600 min(15vw,calc(var(--vh)*8.5),76px,25cqh)/1 Outfit,sans-serif;font-variant-numeric:tabular-nums}
+.mtot span{font-size:min(14px,12cqh);opacity:.85}
 .mbar{display:flex;gap:2px;width:100%;max-width:520px;height:12px;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.12)}
 .mbar i{display:block;min-width:2px}
 .mchips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:14px}
@@ -134,7 +137,7 @@ html,body{overscroll-behavior:none}
 .mchips b{font:600 17px Outfit,sans-serif}
 #main .go{max-width:520px;margin-top:calc(var(--vh)*4)}
 #main .banner{color:var(--ink);margin:0 0 8px}
-@media (max-height:830px){.mring{width:min(54vw,calc(var(--vh)*30));margin:calc(var(--vh)*2) 0}#mname{font-size:min(9vw,40px)}.mtot b{font-size:min(12vw,calc(var(--vh)*7.5))}#main .go{height:56px;margin-top:calc(var(--vh)*3)}.mchips{margin-top:10px;gap:6px}.mchips span{padding:4px 10px}}
+@media (max-height:720px){.mring{height:min(54vw,calc(var(--vh)*30));margin:calc(var(--vh)*2) 0}#mname{font-size:min(9vw,40px)}.mtot b{font-size:min(12vw,calc(var(--vh)*7.5),25cqh)}#main .go{height:56px;margin-top:calc(var(--vh)*3)}.mchips{margin-top:10px;gap:6px}.mchips span{padding:4px 10px}}
 </style>
 <section id="main" class="view on">
   <div class="wrap">
