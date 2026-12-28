@@ -220,9 +220,9 @@ html,body{overscroll-behavior:none}
 
 <!-- TAB BAR -->
 <style>
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:4px 8px max(var(--safe-b),8px)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:0 8px}
 .tabs[hidden]{display:none}
-.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:50px;justify-content:center;color:var(--mute);font-size:12px;font-weight:600;border-radius:12px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:calc(54px + max(var(--safe-b),8px));justify-content:center;color:var(--mute);font-size:12px;font-weight:600;border-radius:12px}
 .tabs button svg{width:26px;height:26px}
 .tabs button.on{color:var(--hot)}
 </style>
