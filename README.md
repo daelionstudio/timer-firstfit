@@ -26,6 +26,7 @@ L'iPhone non aggiorna l'icona di un'app già installata: per vedere quella nuova
 | `sw.js` | Service worker per l'uso offline |
 | `manifest.webmanifest` | Nome, colori e icone dell'app installata |
 | `icona-firstfit-*.png` | Icone da 180, 192 e 512 pixel |
+| `favicon.ico` | Icona per le schede del browser |
 
 Non ci sono dipendenze né passaggi di build.
 

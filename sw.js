@@ -1,7 +1,7 @@
 // Service worker: keeps the app usable offline.
 // Change VERSION whenever you upload a new index.html, so phones pick up the update.
-const VERSION = 'timer-v23';
-const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icona-firstfit-180.png', 'icona-firstfit-192.png', 'icona-firstfit-512.png'];
+const VERSION = 'timer-v24';
+const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icona-firstfit-180.png', 'icona-firstfit-192.png', 'icona-firstfit-512.png', 'favicon.ico'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
