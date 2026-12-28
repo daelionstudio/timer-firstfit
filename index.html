@@ -133,10 +133,8 @@ html,body{overscroll-behavior:none}
 .mchips i{width:10px;height:10px;border-radius:50%;box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
 .mchips b{font:600 17px Outfit,sans-serif}
 #main .go{max-width:520px;margin-top:calc(var(--vh)*4)}
-.mlinks{display:flex;gap:10px;margin-top:12px;width:100%;max-width:520px}
-.mlinks button{flex:1;min-height:46px;border-radius:14px;background:rgba(0,0,0,.16);font-weight:600;font-size:15px}
 #main .banner{color:var(--ink);margin:0 0 8px}
-@media (max-height:720px){.mring{width:min(54vw,calc(var(--vh)*30));margin:calc(var(--vh)*2) 0}#mname{font-size:min(9vw,40px)}.mtot b{font-size:min(12vw,calc(var(--vh)*7.5))}#main .go{height:56px;margin-top:calc(var(--vh)*3)}.mchips{margin-top:10px;gap:6px}.mchips span{padding:4px 10px}.mlinks button{min-height:42px}}
+@media (max-height:830px){.mring{width:min(54vw,calc(var(--vh)*30));margin:calc(var(--vh)*2) 0}#mname{font-size:min(9vw,40px)}.mtot b{font-size:min(12vw,calc(var(--vh)*7.5))}#main .go{height:56px;margin-top:calc(var(--vh)*3)}.mchips{margin-top:10px;gap:6px}.mchips span{padding:4px 10px}}
 </style>
 <section id="main" class="view on">
   <div class="wrap">
@@ -148,7 +146,6 @@ html,body{overscroll-behavior:none}
       <div class="mring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="45"/></svg><div class="mtot"><b id="mtotal"></b><span id="mtotl">durata totale</span></div></div>
       <div class="mchips" id="mchips"></div>
       <button class="go" id="mgo"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.5v15l13-7.5z"/></svg>Inizia</button>
-      <div class="mlinks"><button id="medit">Modifica</button><button id="mchange">Altri timer</button></div>
     </div>
   </div>
 </section>
@@ -526,8 +523,6 @@ function renderMain(){
   $('mchips').innerHTML=ch.join('');
 }
 $('mgo').onclick=()=>start(lastW());
-$('medit').onclick=()=>{const w=lastW();openEdit(w.id&&db.workouts.some(x=>x.id===w.id)?w:{...w,id:null},true)};
-$('mchange').onclick=()=>show('home');
 function renderList(){
   const L=db.workouts;
   $('wlist').innerHTML=L.length?L.map(w=>`<div class="wk"><div class="info"><b>${esc(w.name)}</b><small>${summary(w)}</small></div><button class="ic" data-c="${esc(w.id)}" aria-label="Duplica ${esc(w.name)}">${ICON.copy}</button><button class="ic" data-e="${esc(w.id)}" aria-label="Modifica ${esc(w.name)}">${ICON.edit}</button><button class="ic play" data-p="${esc(w.id)}" aria-label="Avvia ${esc(w.name)}">${ICON.play}</button></div>`).join(''):'<p class="empty">Nessun allenamento salvato.</p>';
@@ -584,9 +579,7 @@ $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)s
 const HEX={'--prep':'#d7da45','--work':'#8ec337','--rest':'#33b2b9','--crest':'#232323','--cool':'#8ec7e2','--done':'#232323'};
 const themeMeta=document.querySelector('meta[name=theme-color]');
 function page(v){const c=v?HEX[v]:'';document.documentElement.style.background=c;document.body.style.background=c;themeMeta?.setAttribute('content',c||'#5eb97c')}
-let editFromMain=false;
-function openEdit(w,fromMain){
-  editFromMain=!!fromMain;
+function openEdit(w){
   draft={...DEF,...w,ex:(w.ex||[]).map(e=>({...e}))};delArm=0;
   $('etitle').textContent=w.id?'Modifica':'Nuovo';
   $('ename').value=draft.name;
@@ -642,7 +635,6 @@ $('esave').onclick=()=>{
   draft.ex=(draft.ex||[]).map(e=>({n:(e.n||'').trim(),d:e.d}));
   if(draft.id){const i=db.workouts.findIndex(x=>x.id===draft.id);if(i>=0)db.workouts[i]=draft}
   else{draft.id='w'+Date.now().toString(36);db.workouts.push(draft)}
-  if(editFromMain)db.last={id:draft.id,w:{...draft}};
   save();renderList();draft=null;show(tab);
 };
 $('edel').onclick=()=>{
