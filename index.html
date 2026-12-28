@@ -111,7 +111,7 @@ html,body{overscroll-behavior:none}
 </style>
 <!-- MAIN: last timer, ready to start -->
 <style>
-#main{background:linear-gradient(160deg,#8ec337 0%,#5eb97c 45%,#33b2b9 100%);color:#fff;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;padding:calc(var(--safe-t) + 26px) 0 calc(var(--safe-b) + 70px)}
+#main{background:linear-gradient(160deg,#8ec337 0%,#5eb97c 45%,#33b2b9 100%);color:#fff;position:fixed;top:0;left:0;right:0;bottom:0;overflow:hidden;padding:calc(var(--safe-t) + 26px) 0 calc(max(var(--safe-b),14px) + 54px)}
 #main.on{display:flex;flex-direction:column}
 #main .wrap{width:100%;flex:1;display:flex;flex-direction:column}
 .mtop{font-size:15px;opacity:.85;text-align:center}
@@ -183,7 +183,7 @@ html,body{overscroll-behavior:none}
 <!-- SETTINGS -->
 <style>
 .stop{padding:calc(var(--safe-t) + 22px) 0 4px}
-.tabpad{height:calc(var(--safe-b) + 76px)}
+.tabpad{height:calc(max(var(--safe-b),14px) + 60px)}
 .about{color:var(--mute);font-size:13px;text-align:center;margin-top:18px}
 .credit{display:flex;align-items:center;justify-content:center;gap:14px;margin-top:28px;text-align:left}
 .seal{display:block;width:56px;height:56px;flex:none}
@@ -222,7 +222,7 @@ html,body{overscroll-behavior:none}
 <style>
 .tabs{position:fixed;left:0;right:0;bottom:0;z-index:10;display:flex;background:var(--bg);border-top:1px solid var(--line);padding:0 8px}
 .tabs[hidden]{display:none}
-.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:calc(54px + max(var(--safe-b),8px));justify-content:center;color:var(--mute);font-size:12px;font-weight:600;border-radius:12px}
+.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:calc(38px + max(var(--safe-b),14px));justify-content:center;color:var(--mute);font-size:12px;font-weight:600;border-radius:12px}
 .tabs button svg{width:26px;height:26px}
 .tabs button.on{color:var(--hot)}
 </style>
